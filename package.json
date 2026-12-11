@@ -5,7 +5,10 @@
   "main": "index.js",
   "scripts": {
     "build": "webpack --mode production",
-    "dev": "webpack serve --mode development"
+    "dev": "webpack serve --mode development",
+    "lint": "eslint src webpack.config.js eslint.config.js",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check"
   },
   "repository": {
     "type": "git",
@@ -20,8 +23,12 @@
   },
   "homepage": "https://github.com/ayubali24/weather-app#readme",
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "css-loader": "^7.1.5",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
     "html-webpack-plugin": "^5.6.8",
+    "prettier": "3.10.2",
     "style-loader": "^4.0.0",
     "webpack": "^5.113.0",
     "webpack-cli": "^7.3.2",

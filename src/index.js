@@ -1,3 +1,1 @@
-import "./styles.css"
-
-console.log("yo Dean");
+import "./styles.css";
