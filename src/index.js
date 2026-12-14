@@ -1,3 +1,4 @@
+import "./styles.css";
 const weatherFormContainer = document.getElementById("weather-form-container");
 
 const searchInput = document.getElementById("weather");
@@ -47,11 +48,30 @@ function processWeather(weatherData) {
 }
 
 const displayContainer = document.getElementById("display-container");
+
 function displayWeather(weatherData) {
-  displayContainer.replaceChildren();
-  for (const [key, value] of Object.entries(weatherData)) {
-    const h1 = document.createElement("h1");
-    h1.textContent = `${key}: ${value}`;
-    displayContainer.append(h1);
-  }
+  document.getElementById("resolved-location").textContent =
+    weatherData.resolvedLocation;
+
+  document.getElementById("current-temp").textContent =
+    `${weatherData.currentTemp}°F`;
+
+  document.getElementById("feels-like-temp").textContent =
+    `Feels like ${weatherData.feelsLikeTemp}°F`;
+
+  document.getElementById("weather-conditions").textContent =
+    weatherData.weatherConditions;
+
+  document.getElementById("daily-high").textContent =
+    `${weatherData.dailyHigh}°F`;
+
+  document.getElementById("daily-low").textContent =
+    `${weatherData.dailyLow}°F`;
+
+  document.getElementById("humidity").textContent = `${weatherData.humidity}%`;
+
+  document.getElementById("wind-speed").textContent =
+    `${weatherData.windSpeed} mph`;
+
+  displayContainer.hidden = false;
 }

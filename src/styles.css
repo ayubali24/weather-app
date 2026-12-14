@@ -1,0 +1,222 @@
+:root {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  color-scheme: dark;
+
+  --background: #0b1220;
+  --surface: #152338;
+  --card: #1c2d44;
+  --border: #30435b;
+  --text: #f1f5f9;
+  --muted: #9db0c7;
+  --accent: #60a5fa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 48px 20px;
+  background: radial-gradient(
+    ellipse at top,
+    #1b3552,
+    var(--background) 75%
+  );
+  color: var(--text);
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.weather-app {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* Header */
+
+.app-header {
+  margin-bottom: 32px;
+}
+
+.app-header h1 {
+  margin: 8px 0;
+  font-size: 2.25rem;
+  letter-spacing: -1px;
+}
+
+.app-header > p:last-child {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* Search form */
+
+#weather-form-container {
+  margin-bottom: 28px;
+}
+
+#weather-form-container label {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.search-group {
+  display: flex;
+  gap: 10px;
+}
+
+#weather {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+#weather::placeholder {
+  color: var(--muted);
+}
+
+#search {
+  padding: 14px 24px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--background);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+
+#search:hover {
+  background: #93c5fd;
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* Weather dashboard */
+
+.weather-display {
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: 0 20px 60px rgb(0 0 0 / 20%);
+}
+
+.current-weather {
+  padding-bottom: 28px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+#resolved-location {
+  margin-top: 12px;
+  font-size: 1.5rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.temperature {
+  margin: 16px 0 4px;
+  font-size: clamp(3.5rem, 10vw, 5.5rem);
+  font-weight: 300;
+  letter-spacing: -4px;
+  line-height: 1.1;
+}
+
+.conditions {
+  margin-top: 12px;
+  font-size: 1.25rem;
+}
+
+.feels-like {
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+/* Weather statistics */
+
+.weather-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.weather-card {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+}
+
+.weather-card p {
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.weather-card span {
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+/* Mobile layout */
+
+@media (max-width: 480px) {
+  body {
+    padding: 28px 16px;
+  }
+
+  .app-header h1 {
+    font-size: 1.8rem;
+  }
+
+  .weather-display {
+    padding: 20px;
+  }
+
+  .weather-card {
+    padding: 14px;
+  }
+
+  .weather-card span {
+    font-size: 1.25rem;
+  }
+
+  #search {
+    padding: 12px 16px;
+  }
+}
