@@ -325,3 +325,30 @@ button:focus-visible {
   background: transparent;
   color: var(--muted);
 }
+
+@media (max-width: 400px) {
+  .search-group {
+    flex-direction: column;
+  }
+
+  #search {
+    width: 100%;
+  }
+
+  .weather-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .weather-details {
+    grid-template-columns: 1fr;
+  }
+
+  .temperature {
+    font-size: clamp(2rem, 12vw, 3.5rem);
+    letter-spacing: -2px;
+  }
+
+  #resolved-location {
+    font-size: 1.25rem;
+  }
+}

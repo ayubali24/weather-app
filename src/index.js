@@ -57,8 +57,8 @@ async function getWeather(url) {
     throw error;
   }
   const weatherData = await response.json();
-  console.log(weatherData);
   processedData = processWeather(weatherData);
+  console.log(weatherData, weatherData.resolvedAddress);
 
   displayWeather(processedData);
 }
@@ -81,8 +81,9 @@ function processWeather(weatherData) {
 const displayContainer = document.getElementById("display-container");
 
 function displayWeather(processedData) {
-  document.getElementById("resolved-location").textContent =
-    processedData.resolvedLocation;
+  document.getElementById("resolved-location").textContent = formatLocation(
+    processedData.resolvedLocation,
+  );
 
   document.getElementById("current-temp").textContent = formatTemp(
     processedData.currentTemp,
@@ -111,6 +112,7 @@ function displayWeather(processedData) {
   document.getElementById("wind-speed").textContent =
     `${processedData.windSpeed} mph`;
   updateUnitToggle(currUnitGroup);
+  formatLocation(processedData.resolvedLocation);
   displayContainer.hidden = false;
 }
 
@@ -153,4 +155,12 @@ function updateUnitToggle(unitGroup) {
     "aria-pressed",
     unitGroup === "C" ? "true" : "false",
   );
+}
+
+function formatLocation(location) {
+  let res = location.split(" ");
+  const newRes = res.map(
+    (item) => item.charAt(0).toUpperCase() + item.slice(1).toLowerCase(),
+  );
+  return newRes.join(" ");
 }
