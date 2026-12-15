@@ -2,15 +2,30 @@ import "./styles.css";
 const weatherFormContainer = document.getElementById("weather-form-container");
 
 const searchInput = document.getElementById("weather");
+const errorMessage = document.getElementById("error-message");
+
 let currUnitGroup = "F";
 let processedData;
+
+const errorMessages = {
+  429: "Weather service usage limit reached. Please try again later.",
+  500: "The weather service is temporarily unavailable.",
+};
 weatherFormContainer.addEventListener("submit", (e) => {
   e.preventDefault();
+  errorMessage.textContent = "";
+  errorMessage.hidden = true;
   const location = encodeURIComponent(searchInput.value.trim());
 
   const url = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}?unitGroup=us&include=current,days&elements=datetime,temp,tempmax,tempmin,windspeed,humidity,feelslike,conditions&contentType=json`;
 
-  getWeather(url).catch(console.error);
+  getWeather(url).catch((error) => {
+    console.error(error);
+    errorMessage.textContent =
+      errorMessages[error.status] ??
+      "Unable to retrieve weather information. Please try again.";
+    errorMessage.hidden = false;
+  });
 });
 
 searchInput.addEventListener("input", () => {
@@ -25,7 +40,9 @@ searchInput.addEventListener("input", () => {
 async function getWeather(url) {
   const response = await fetch(url);
   if (!response.ok) {
-    throw new Error(`Weather API error: ${response.status}`);
+    const error = new Error(`Weather API error: ${response.status}`);
+    error.status = response.status;
+    throw error;
   }
 
   const weatherData = await response.json();
