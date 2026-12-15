@@ -39,7 +39,14 @@
         hidden
       >
         <div class="current-weather">
-          <p class="eyebrow">Current weather</p>
+          <div class="weather-toolbar">
+            <p class="eyebrow">Current weather</p>
+
+           <div class="unit-toggle" role="group" aria-label="Temperature unit">
+  <button type="button" id="fahrenheit" aria-pressed="true">°F</button>
+  <button type="button" id="celsius" aria-pressed="false">°C</button>
+</div>
+          </div>
           <h2 id="resolved-location"></h2>
           <p id="current-temp" class="temperature"></p>
           <p id="weather-conditions" class="conditions"></p>
@@ -69,7 +76,5 @@
         </div>
       </section>
     </main>
-    <button type="button" id="celsius">Celsius</button>
-    <button type="button" id="fahrenheit">Fahrenheit</button>
   </body>
 </html>

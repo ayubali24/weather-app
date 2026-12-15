@@ -50,7 +50,6 @@ searchInput.addEventListener("input", () => {
 });
 
 async function getWeather(url) {
-  await new Promise((resolve) => setTimeout(resolve, 10000));
   const response = await fetch(url);
   if (!response.ok) {
     const error = new Error(`Weather API error: ${response.status}`);
@@ -58,6 +57,7 @@ async function getWeather(url) {
     throw error;
   }
   const weatherData = await response.json();
+  console.log(weatherData);
   processedData = processWeather(weatherData);
 
   displayWeather(processedData);
@@ -110,7 +110,7 @@ function displayWeather(processedData) {
 
   document.getElementById("wind-speed").textContent =
     `${processedData.windSpeed} mph`;
-
+  updateUnitToggle(currUnitGroup);
   displayContainer.hidden = false;
 }
 
@@ -138,4 +138,19 @@ function formatTemp(temp, unitGroup) {
   return unitGroup === "F"
     ? `${temp}°F`
     : `${((temp - 32) * (5 / 9)).toFixed(1)}°C`;
+}
+
+function updateUnitToggle(unitGroup) {
+  const fahrenheitButton = document.getElementById("fahrenheit");
+  const celsiusButton = document.getElementById("celsius");
+
+  fahrenheitButton.setAttribute(
+    "aria-pressed",
+    unitGroup === "F" ? "true" : "false",
+  );
+
+  celsiusButton.setAttribute(
+    "aria-pressed",
+    unitGroup === "C" ? "true" : "false",
+  );
 }
