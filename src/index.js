@@ -3,6 +3,7 @@ const weatherFormContainer = document.getElementById("weather-form-container");
 
 const searchInput = document.getElementById("weather");
 const errorMessage = document.getElementById("error-message");
+const loadingMessage = document.getElementById("loading-message");
 
 let currUnitGroup = "F";
 let processedData;
@@ -19,13 +20,18 @@ weatherFormContainer.addEventListener("submit", (e) => {
 
   const url = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}?unitGroup=us&include=current,days&elements=datetime,temp,tempmax,tempmin,windspeed,humidity,feelslike,conditions&contentType=json`;
 
-  getWeather(url).catch((error) => {
-    console.error(error);
-    errorMessage.textContent =
-      errorMessages[error.status] ??
-      "Unable to retrieve weather information. Please try again.";
-    errorMessage.hidden = false;
-  });
+  loadingMessage.hidden = false;
+  getWeather(url)
+    .catch((error) => {
+      console.error(error);
+      errorMessage.textContent =
+        errorMessages[error.status] ??
+        "Unable to retrieve weather information. Please try again.";
+      errorMessage.hidden = false;
+    })
+    .finally(() => {
+      loadingMessage.hidden = true;
+    });
 });
 
 searchInput.addEventListener("input", () => {
@@ -44,10 +50,9 @@ async function getWeather(url) {
     error.status = response.status;
     throw error;
   }
-
   const weatherData = await response.json();
-
   processedData = processWeather(weatherData);
+
   displayWeather(processedData);
 }
 
