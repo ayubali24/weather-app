@@ -1,5 +1,9 @@
 :root {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
   color-scheme: dark;
 
   --background: #0b1220;
@@ -23,11 +27,7 @@ body {
   min-height: 100vh;
   margin: 0;
   padding: 48px 20px;
-  background: radial-gradient(
-    ellipse at top,
-    #1b3552,
-    var(--background) 75%
-  );
+  background: radial-gradient(ellipse at top, #1b3552, var(--background) 75%);
   color: var(--text);
 }
 

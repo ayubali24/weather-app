@@ -2,7 +2,8 @@ import "./styles.css";
 const weatherFormContainer = document.getElementById("weather-form-container");
 
 const searchInput = document.getElementById("weather");
-
+let currUnitGroup = "F";
+let processedData;
 weatherFormContainer.addEventListener("submit", (e) => {
   e.preventDefault();
   const location = encodeURIComponent(searchInput.value.trim());
@@ -29,7 +30,7 @@ async function getWeather(url) {
 
   const weatherData = await response.json();
 
-  const processedData = processWeather(weatherData);
+  processedData = processWeather(weatherData);
   displayWeather(processedData);
 }
 
@@ -44,34 +45,68 @@ function processWeather(weatherData) {
     humidity: weatherData.currentConditions.humidity,
     windSpeed: weatherData.currentConditions.windspeed,
   };
+
   return compressedWeatherData;
 }
 
 const displayContainer = document.getElementById("display-container");
 
-function displayWeather(weatherData) {
+function displayWeather(processedData) {
   document.getElementById("resolved-location").textContent =
-    weatherData.resolvedLocation;
+    processedData.resolvedLocation;
 
-  document.getElementById("current-temp").textContent =
-    `${weatherData.currentTemp}°F`;
+  document.getElementById("current-temp").textContent = formatTemp(
+    processedData.currentTemp,
+    currUnitGroup,
+  );
 
   document.getElementById("feels-like-temp").textContent =
-    `Feels like ${weatherData.feelsLikeTemp}°F`;
+    `Feels like ${formatTemp(processedData.feelsLikeTemp, currUnitGroup)}`;
 
   document.getElementById("weather-conditions").textContent =
-    weatherData.weatherConditions;
+    processedData.weatherConditions;
 
-  document.getElementById("daily-high").textContent =
-    `${weatherData.dailyHigh}°F`;
+  document.getElementById("daily-high").textContent = formatTemp(
+    processedData.dailyHigh,
+    currUnitGroup,
+  );
 
-  document.getElementById("daily-low").textContent =
-    `${weatherData.dailyLow}°F`;
+  document.getElementById("daily-low").textContent = formatTemp(
+    processedData.dailyLow,
+    currUnitGroup,
+  );
 
-  document.getElementById("humidity").textContent = `${weatherData.humidity}%`;
+  document.getElementById("humidity").textContent =
+    `${processedData.humidity}%`;
 
   document.getElementById("wind-speed").textContent =
-    `${weatherData.windSpeed} mph`;
+    `${processedData.windSpeed} mph`;
 
   displayContainer.hidden = false;
+}
+
+document.getElementById("celsius").addEventListener("click", () => {
+  if (!processedData) {
+    return;
+  }
+  if (currUnitGroup !== "C") {
+    currUnitGroup = "C";
+    displayWeather(processedData);
+  }
+});
+
+document.getElementById("fahrenheit").addEventListener("click", () => {
+  if (!processedData) {
+    return;
+  }
+  if (currUnitGroup !== "F") {
+    currUnitGroup = "F";
+    displayWeather(processedData);
+  }
+});
+
+function formatTemp(temp, unitGroup) {
+  return unitGroup === "F"
+    ? `${temp}°F`
+    : `${((temp - 32) * (5 / 9)).toFixed(1)}°C`;
 }
