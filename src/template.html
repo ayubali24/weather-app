@@ -42,10 +42,14 @@
           <div class="weather-toolbar">
             <p class="eyebrow">Current weather</p>
 
-           <div class="unit-toggle" role="group" aria-label="Temperature unit">
-  <button type="button" id="fahrenheit" aria-pressed="true">°F</button>
-  <button type="button" id="celsius" aria-pressed="false">°C</button>
-</div>
+            <div class="unit-toggle" role="group" aria-label="Temperature unit">
+              <button type="button" id="fahrenheit" aria-pressed="true">
+                °F
+              </button>
+              <button type="button" id="celsius" aria-pressed="false">
+                °C
+              </button>
+            </div>
           </div>
           <h2 id="resolved-location"></h2>
           <p id="current-temp" class="temperature"></p>
@@ -74,6 +78,12 @@
             <span id="wind-speed"></span>
           </div>
         </div>
+        <p class="weather-attribution">
+          Weather data provided by
+          <a href="https://www.visualcrossing.com/">
+            Visual Crossing Weather
+          </a>
+        </p>
       </section>
     </main>
   </body>
